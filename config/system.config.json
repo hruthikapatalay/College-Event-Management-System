@@ -1,0 +1,105 @@
+{
+  "frontend": {
+    "framework": "react",
+    "bundler": "vite",
+    "styling": "tailwind",
+    "uiLibrary": "shadcn"
+  },
+  "backend": {
+    "framework": "express",
+    "runtime": "nodejs",
+    "language": "typescript"
+  },
+  "database": {
+    "provider": "mysql",
+    "orm": "prisma"
+  },
+  "authentication": {
+    "provider": "jwt",
+    "features": {
+      "emailVerification": true,
+      "refreshTokens": true,
+      "oauth": {
+        "google": false
+      }
+    }
+  },
+  "roles": [
+    {
+      "name": "admin",
+      "permissions": [
+        "manage_students",
+        "manage_events",
+        "manage_registrations",
+        "manage_coordinators",
+        "manage_certificates",
+        "view_reports",
+        "configure_system",
+        "manage_branding",
+        "manage_notifications"
+      ]
+    },
+    {
+      "name": "coordinator",
+      "permissions": [
+        "create_events",
+        "edit_events",
+        "delete_events",
+        "view_registrations",
+        "approve_participants",
+        "mark_attendance",
+        "generate_certificates"
+      ]
+    },
+    {
+      "name": "student",
+      "permissions": [
+        "register",
+        "login",
+        "update_profile",
+        "browse_events",
+        "register_events",
+        "download_certificates",
+        "view_participation_history"
+      ]
+    }
+  ],
+  "eventFields": {
+    "required": ["title", "description", "category", "venue", "startDate", "endDate"],
+    "optional": ["posterUrl", "registrationDeadline", "maxParticipants", "organizer"]
+  },
+  "eventStatuses": ["draft", "published", "ongoing", "completed", "cancelled"],
+  "attendanceMethods": ["manual", "qr_scan"],
+  "notificationProviders": ["email", "sms", "whatsapp", "in_app"],
+  "reportFormats": ["pdf", "excel", "csv"],
+  "dashboardWidgets": {
+    "admin": [
+      "total_students",
+      "total_events",
+      "total_registrations",
+      "certificates_issued",
+      "attendance_percentage",
+      "active_events",
+      "monthly_registrations_chart",
+      "department_participation_chart",
+      "event_popularity_chart",
+      "attendance_analytics_chart"
+    ],
+    "coordinator": [
+      "managed_events",
+      "registration_counts",
+      "attendance_stats",
+      "pending_approvals"
+    ],
+    "student": [
+      "upcoming_events",
+      "registered_events",
+      "attendance_history",
+      "earned_certificates"
+    ]
+  },
+  "themes": {
+    "default": "light",
+    "available": ["light", "dark", "custom"]
+  }
+}

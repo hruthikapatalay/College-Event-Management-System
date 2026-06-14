@@ -1,0 +1,69 @@
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: cems-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_USER: ${DB_USER:-cems}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cems_secret}
+      MYSQL_DATABASE: ${DB_NAME:-college_events}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-cems_secret}
+    ports:
+      - '${DB_PORT:-3306}:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USER:-cems}", "--password=${DB_PASSWORD:-cems_secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cems-backend
+    restart: unless-stopped
+    ports:
+      - '${BACKEND_PORT:-5000}:5000'
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: mysql://${DB_USER:-cems}:${DB_PASSWORD:-cems_secret}@mysql:3306/${DB_NAME:-college_events}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-refresh}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api/v1}
+    container_name: cems-frontend
+    restart: unless-stopped
+    ports:
+      - '${FRONTEND_PORT:-5173}:80'
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    container_name: cems-nginx
+    restart: unless-stopped
+    ports:
+      - '${NGINX_PORT:-80}:80'
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  mysql_data:
+  uploads_data:
