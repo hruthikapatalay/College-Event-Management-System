@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # College Event Management System (CEMS)
 
 Enterprise-level full-stack application for managing college events, registrations, attendance, certificates, and reports.
@@ -156,3 +157,6 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Docker, Vercel, Render/Railway/
 ## License
 
 MIT — Suitable for academic projects and portfolio use.
+=======
+# College-Event-Management-System
+>>>>>>> 8e492e017669571c1f13cb3e08ab4525aebce1cf
